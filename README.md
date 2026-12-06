@@ -1,7 +1,7 @@
 # Bidirectional IR Transceiver for Air Conditioners (ESPHome)
 
 Most smart home setups suffer from a fundamental flaw when dealing with infrared appliances: state desynchronization. Standard IR blasters operate blindly in one direction. The moment someone picks up the physical remote, Home Assistent loses its "single source of truth" and your automation logic breaks down.
-This project solves that blind spot by acting as a four-lane bridge between Home Assistent, the AC unit and the physical remote. Build on a Seeed Studio XIAO ESP32 C5, it doesn't just blast commands—it actively listens to the physical remote to keep the state in Home Assistent synchronised in real time. It also logs the origin of every state change, so the system always knows whether a human or an automation triggered the adjustment.
+This project solves that blind spot by acting as a four-lane bridge between Home Assistent, the AC unit and the physical remote. Build on a Seeed Studio XIAO ESP32 C5, it doesn't just blast commands but instead actively listens to the physical remote to keep the state in Home Assistent synchronised with your AC. It also logs the origin of every state change, so the system always knows whether a human or an automation triggered the adjustment.
 
 **System boundary:** Because standard IR remotes are receive-only (they have no receiver hardware), updating the AC via Home Assistent will change the unit's actual state, but the LCD screen on the physical remote itself will remain out of sync. Until someone builds two-way IR remotes, that's an unavoidable hardware limitation.
 
@@ -33,7 +33,7 @@ I've used the C5 because I wanted to have 5Ghz wifi capability, you could use pr
 | :--- | :--- | :--- | :--- |
 | **IR Transmitter** | `D0` | `GPIO1` | Signal to 1kΩ resistor → Base of BC547 |
 | **IR Receiver** | `D1` | `GPIO0` | Signal pin (S/DAT), inverted input with internal pull-up |
-| **Power / Ground** | 5V / 3V3 & GND | — | 5V for IR LED circuit; 3V3 for IR Receiver module |
+| **Power / Ground** | 5V / 3V3 & GND |  | 5V for IR LED circuit; 3V3 for IR Receiver module |
 
 <img width="2016" height="976" alt="all_together" src="https://github.com/user-attachments/assets/6a787729-1370-4c0b-990d-bf2cab4277a8" />
 
