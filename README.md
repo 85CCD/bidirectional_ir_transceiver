@@ -91,7 +91,7 @@ When Home Assistant sends an IR command, the transceiver inevitably picks up its
 2. When the climate entity updates (on_state), it checks if more than 1000ms have passed since the last raw IR reception. If so, it identifies the change as originating from Home Assistant.
 
 ## On the naming of this project
-*"Bidirectional Transceiver"* sounds like a classic pleonasm (like saying *"ATM machine"* or *"PIN number"*—a transceiver by definition both transmits and receives). Technically, this little box is actually a **four-lane bridge between three devices** (Home Assistant, the AC, and the physical remote) using two transceivers—one on WiFi and one on Infrared:
+*"Bidirectional Transceiver"* sounds like a classic pleonasm (like saying *"ATM machine"* or *"PIN number"* a transceiver by definition both transmits and receives). Technically, this little box is actually a **four-lane bridge between three devices** (Home Assistant, the AC, and the physical remote) using two transceivers—one on WiFi and one on Infrared:
 ```text
 Home Assistant ──(WiFi RX)──► [ ESP32-C5 ] ──(IR TX)──► Fujitsu AC
 Home Assistant ◄──(WiFi TX)── [ ESP32-C5 ] ◄──(IR RX)── Physical Remote
