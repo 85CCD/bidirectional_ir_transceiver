@@ -1,14 +1,15 @@
 # Bidirectional IR Transceiver for Air Conditioners (ESPHome)
 
-A compact bidirectional IR transceiver for air conditioners. It's build with ESPHome on a SEEED Studio Xiao ESP32-C5 and designed to integrate with Home Assistent. 
+Most smart home setups suffer from a fundamental flaw when dealing with infrared appliances: state desynchronization. Standard IR blasters operate blindly in one direction. The moment someone picks up the physical remote, Home Assistent loses its "single source of truth" and your automation logic breaks down.
+This project solves that blind spot by acting as a four-lane bridge between Home Assistent, the AC unit and the physical remote. Build on a Seeed Studio XIAO ESP32 C5, it doesn't just blast commands—it actively listens to the physical remote to keep the state in Home Assistent synchronised in real time. It also logs the origin of every state change, so the system always knows whether a human or an automation triggered the adjustment.
 
-Normal IR blasters only send commands to an air conditioner leaving Home Assistant out of sync when someone used the physical remote. This setup both **transmits and receives** IR signals. It keeps the settings (like temperature) on your airco completely synced to Home Assistant. It also tracks whether the last command came from Home Assistant or the physical remote. There's one limitation of this device: if you set the temperature from Home Assistant, the temperature setting will be updated on the airco unit itself, but it won't change the set temperature displayed on the remote. 
+**System boundary:** Because standard IR remotes are receive-only (they have no receiver hardware), updating the AC via Home Assistent will change the unit's actual state, but the LCD screen on the physical remote itself will remain out of sync. Until someone builds two-way IR remotes, that's an unavoidable hardware limitation.
 
 ## Features
 
-* **Two-Way Sync:** Controls your Fujitsu AC ("fujitsu_general" platform) from Home Assistant and listens to the physical IR remote to update the settings in real-time.
-* **Source Tracking:** Includes a custom template text sensor (`Airco last source`) that shows whether the AC was last adjusted via home assistant or the physical remote. 
-* **Modern Hardware:** Built for the **XIAO ESP32-C5** using the `esp-idf` framework. 
+* **Two-Way Sync:** Controls your Fujitsu AC ("fujitsu_general" platform) from Home Assistant and listens to the physical IR remote to update settings in real-time.
+* **Source Tracking:** Includes a custom template text sensor (`Airco last source`) that shows whether the AC was last adjusted via home assistent or the physical remote. 
+* **Modern Hardware:** Built for the XIAO ESP32-C5 using the esp-idf framework. 
 * **Secure:** Uses Noise protocol encryption for the Home Assistant API and encrypted Over-The-Air (OTA) updates.
 
 ## Bill of Materials (BOM)
@@ -79,7 +80,7 @@ airco_api_key: "YOUR_32_BYTE_BASE64_ENCRYPTION_KEY"
 
 ### 2. Flash to Device
 1. Copy `airco-woonkamer.yaml` into your ESPHome configuration folder.
-2. Adjust the target AC platform if you are not using a Fujitsu (currently set to "fujitsu_general").
+2. Adjust the target AC  platform if you are not using a Fujitsu (currently set to "fujitsu_general").
 3. Compile and upload to your ESP32 using ESPHome.
 
 
@@ -91,7 +92,7 @@ When Home Assistant sends an IR command, the transceiver inevitably picks up its
 2. When the climate entity updates (on_state), it checks if more than 1000ms have passed since the last raw IR reception. If so, it identifies the change as originating from Home Assistant.
 
 ## On the naming of this project
-*"Bidirectional Transceiver"* sounds like a classic pleonasm (like saying *"ATM machine"* or *"PIN number"* a transceiver by definition both transmits and receives). Technically, this little box is actually a **four-lane bridge between three devices** (Home Assistant, the AC, and the physical remote) using two transceivers—one on WiFi and one on Infrared:
+*"Bidirectional Transceiver"* sounds like a classic pleonasm (like saying *"ATM machine"* or *"PIN number"* a transceiver by definition both transmits and receives). Technically, this little box is actually a **four-lane bridge between three devices** (Home Assistant, the AC, and the physical remote) using two transceivers: one on WiFi and one on Infrared:
 ```text
 Home Assistant ──(WiFi RX)──► [ ESP32-C5 ] ──(IR TX)──► Fujitsu AC
 Home Assistant ◄──(WiFi TX)── [ ESP32-C5 ] ◄──(IR RX)── Physical Remote
