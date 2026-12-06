@@ -98,11 +98,3 @@ Home Assistant ◄──(WiFi TX)── [ ESP32-C5 ] ◄──(IR RX)── Phys
 ```
 Since dumb IR air conditioners don't talk back, the ESP32 has to eavesdrop on the remote while speaking for Home Assistant. So while the grammar police might frown, the hardware earns the title!
 
-
-
-
-
-
-
-
-However, since dumb IR air conditioners don't actually talk back, this device acts as a two-way bridge: **transmitting** to the AC while **receiving** from the physical remote and **syncing** Home Assistant. So the name stays!
