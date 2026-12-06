@@ -3,7 +3,7 @@
 Most smart home setups suffer from a fundamental flaw when dealing with infrared appliances: state desynchronization. Standard IR blasters operate blindly in one direction. The moment someone picks up the physical remote, Home Assistent loses its "single source of truth" and your automation logic breaks down.
 This project solves that blind spot by acting as a four-lane bridge between Home Assistent, the AC unit and the physical remote. Build on a Seeed Studio XIAO ESP32 C5, it doesn't just blast commands but instead actively listens to the physical remote to keep the state in Home Assistent synchronised with your AC. It also logs the origin of every state change, so the system always knows whether a human or an automation triggered the adjustment.
 
-**System boundary:** Because standard IR remotes are receive-only (they have no receiver hardware), updating the AC via Home Assistent will change the unit's actual state, but the LCD screen on the physical remote itself will remain out of sync. Until someone builds two-way IR remotes, that's an unavoidable hardware limitation.
+**System boundary:** Because standard IR remotes are send-only (they have no receiver hardware), updating the AC via Home Assistent will change the unit's actual state, but the LCD screen on the physical remote itself will remain out of sync. Until someone builds two-way IR remotes, this is an unavoidable hardware limitation.
 
 ## Features
 
@@ -53,7 +53,7 @@ We're using a transistor to switch the LED to protect GPIO1. Whenever GPIO1 beco
 
 
 ### IR Receiver Schematic (Open-Smart IR Module):
-This is a basic 38kHz 940nm receiver. As you can see on the picture it has three receivers for wide angle IR reception. It connects using three wires: 3,3v, ground and SIGNAL wire. 
+This is a basic 38kHz 940nm receiver. As you can see on the picture it has three receivers for wide angle IR reception. It connects using three wires: 3.3v, ground and SIGNAL wire. 
 
 ```text
   Open-Smart IR Receiver          Seeed Studio XIAO ESP32-C5
@@ -92,10 +92,10 @@ When Home Assistant sends an IR command, the transceiver inevitably picks up its
 2. When the climate entity updates (on_state), it checks if more than 1000ms have passed since the last raw IR reception. If so, it identifies the change as originating from Home Assistant.
 
 ## On the naming of this project
-*"Bidirectional Transceiver"* sounds like a classic pleonasm (like saying *"ATM machine"* or *"PIN number"* a transceiver by definition both transmits and receives). Technically, this little box is actually a **four-lane bridge between three devices** (Home Assistant, the AC, and the physical remote) using two transceivers: one on WiFi and one on Infrared:
+*"Bidirectional Transceiver"* sounds like a classic pleonasm (like saying *"ATM machine"* or *"PIN number"* a transceiver by definition both transmits and receives). Technically, this little box is actually a **four-lane bridge between three devices** (Home Assistant, the AC, and the physical remote) using **two transceivers**: one on WiFi and one on Infrared:
 ```text
 Home Assistant ──(WiFi RX)──► [ ESP32-C5 ] ──(IR TX)──► Fujitsu AC
 Home Assistant ◄──(WiFi TX)── [ ESP32-C5 ] ◄──(IR RX)── Physical Remote
 ```
-Since dumb IR air conditioners don't talk back, the ESP32 has to eavesdrop on the remote while speaking for Home Assistant. So while the grammar police might frown, the hardware earns the title!
+Since dumb IR air conditioners don't talk back, the ESP32 has to eavesdrop on the remote while speaking for Home Assistant. So the grammar police might frown but the hardware earns the title!
 
