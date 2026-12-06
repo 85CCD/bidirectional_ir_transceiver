@@ -52,7 +52,7 @@ We're using a transistor to switch the LED to protect GPIO1. Whenever GPIO1 beco
 
 
 ### IR Receiver Schematic (Open-Smart IR Module):
-This is a basic 38kHz 940nm receiver. As you can see on the picture it has three receivers for wide angle IR reception. It connects using three wires: 3,3v, ground and SIGNAL wire. There was no header soldered to my module so I couldn't use the jumper wires, and instead chose to solder the wires directly to the PCB. 
+This is a basic 38kHz 940nm receiver. As you can see on the picture it has three receivers for wide angle IR reception. It connects using three wires: 3,3v, ground and SIGNAL wire. 
 
 ```text
   Open-Smart IR Receiver          Seeed Studio XIAO ESP32-C5
